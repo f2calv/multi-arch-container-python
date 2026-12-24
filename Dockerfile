@@ -18,9 +18,9 @@
 # build). Python source and pure Python wheels are architecture-neutral, so one
 # native build can be copied into every target-native runtime image without QEMU.
 # ------------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM ghcr.io/astral-sh/uv:0.12.17 AS uv
+FROM --platform=$BUILDPLATFORM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM --platform=$BUILDPLATFORM python:3.14-slim-trixie AS build
+FROM --platform=$BUILDPLATFORM python:3.15-slim-trixie AS build
 WORKDIR /src
 
 COPY --from=uv /uv /uvx /usr/local/bin/
@@ -57,7 +57,7 @@ pip install \
     --platform any \
     --abi none \
     --implementation py \
-    --python-version 3.14 \
+    --python-version 3.15 \
     --no-compile
 EOF
 
@@ -92,10 +92,10 @@ EOF
 # It ships pip, which is the documented exemption to the rule against leaving a
 # package manager in the final image.
 # ------------------------------------------------------------------------------
-FROM python:3.14-slim-trixie AS final
+FROM python:3.15-slim-trixie AS final
 WORKDIR /app
 
-COPY --link --from=build /out/site-packages /usr/local/lib/python3.14/site-packages
+COPY --link --from=build /out/site-packages /usr/local/lib/python3.15/site-packages
 # Base configuration; every value can be overridden by an environment variable at runtime.
 COPY appsettings.json .
 
