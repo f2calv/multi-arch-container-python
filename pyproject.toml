@@ -3,14 +3,15 @@ name = "multi-arch-container-python"
 version = "0.1.0"
 description = "Multi-architecture container build for a Python worker application"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 license = "MIT"
 authors = [
   { name = "f2calv" },
 ]
 dependencies = [
-  "opentelemetry-exporter-otlp-proto-http==1.44.0",
-  "opentelemetry-sdk==1.44.0",
+  "opentelemetry-exporter-otlp-proto-http==1.46.2",
+  "opentelemetry-instrumentation-logging==0.67b2",
+  "opentelemetry-sdk==1.46.2",
 ]
 
 [project.scripts]
@@ -27,7 +28,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.12.10,<0.13.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -36,7 +37,7 @@ module-root = "src"
 
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -52,7 +53,7 @@ ignore = [
 "tests/**/*.py" = ["S101"]
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.15"
 strict = true
 files = ["src", "tests"]
 
